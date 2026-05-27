@@ -1,0 +1,22 @@
+# LLM & Embedding
+openai>=1.0.0
+huggingface-hub>=0.20.0
+
+# Vector DB
+chromadb>=0.5.0
+
+# Text Processing
+jieba>=0.42.0
+rank-bm25>=0.2.2
+
+# Web UI
+gradio>=4.0.0
+
+# Config & Utils
+pyyaml>=6.0
+python-dotenv>=1.0.0
+
+# Optional: local model inference
+# torch>=2.0.0
+# transformers>=4.40.0
+# accelerate>=0.28.0

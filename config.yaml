@@ -1,0 +1,65 @@
+# Industrial Maintenance Agent 配置文件
+
+# ============================================
+# LLM 配置
+# ============================================
+llm:
+  # 可选: "deepseek" | "qwen_local" | "ollama"
+  provider: "ollama"
+
+  deepseek:
+    api_key: "${DEEPSEEK_API_KEY}"
+    model: "deepseek-chat"
+    base_url: "https://api.deepseek.com"
+    temperature: 0.3
+    max_tokens: 2048
+
+  qwen_local:
+    model_path: "F:/model/Qwen2.5-7B-Instruct"  # 本地模型路径
+    device: "cpu"
+    temperature: 0.3
+    max_tokens: 2048
+
+  ollama:
+    model: "qwen2.5:3b"
+    base_url: "http://localhost:11434"
+    temperature: 0.3
+    max_tokens: 4096
+
+# ============================================
+# RAG 配置
+# ============================================
+rag:
+  embedding_model: "BAAI/bge-small-zh-v1.5"  # 中文检索，轻量
+  chunk_size: 500
+  chunk_overlap: 100
+  top_k: 3
+  similarity_threshold: 0.6
+  persist_dir: "./chroma_db"
+
+# ============================================
+# Agent 配置
+# ============================================
+agent:
+  max_tool_calls: 3          # 单次对话最多调用工具次数
+  max_history_turns: 5       # 保留最近对话轮数
+  enable_multi_turn: true    # 是否启用多轮对话
+
+# ============================================
+# 工具配置
+# ============================================
+tools:
+  - fault_code_lookup        # 故障码查询
+  - temperature_convert      # 温度单位换算
+  - power_calculate          # 功率/电流计算
+  - lubrication_cycle        # 润滑周期查询
+  - unit_convert             # 通用单位换算
+
+# ============================================
+# UI 配置
+# ============================================
+ui:
+  title: "工业设备智能运维助手"
+  theme: "soft"
+  server_port: 7860
+  share: false
