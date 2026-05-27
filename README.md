@@ -52,7 +52,7 @@ llm:
   provider: "deepseek"  # 可选: deepseek | ollama | qwen_local
 
   deepseek:
-    api_key: "${DEEPSEEK_API_KEY}"  # 或写 .env 文件: DEEPSEEK_API_KEY=sk-xxx
+    api_key: "${DEEPSEEK_API_KEY}"  # 或写 .env 文件: DEEPSEEK_API_KEY=your_api_key_here
 ```
 
 ### 3. 构建知识库
