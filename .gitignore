@@ -2,4 +2,18 @@ chroma_db/
 __pycache__/
 *.pyc
 .env
+.env.*
+!.env.example
 .DS_Store
+
+# Local Python environments and caches
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Local model/data artifacts
+models/
+*.sqlite
+*.db
+*.log
